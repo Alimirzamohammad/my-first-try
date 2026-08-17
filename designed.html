@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارگاه سفال لاجورد — چرخ، کوره، لعاب</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   کارگاه سفال لاجورد
+   پالت: لعابِ فیروزه‌ای و لاجوردیِ سفالِ ایرانی — نه تراکوتا.
+   گلِ خام فقط جایی ظاهر می‌شود که موضوع، گلِ نپخته است.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --glaze-deep : #0B3A3F;  /* لعابِ ضخیمِ ته‌نشین‌شده — زمینه */
+  --glaze-mid  : #10545A;  /* سطوحِ برجسته */
+  --soot       : #05191C;  /* دودهٔ کوره — گودی‌ها */
+  --firuze     : #47C3B7;  /* فیروزه، جایی که لعاب نازک می‌شود */
+  --lajvard    : #4C7DE0;  /* لاجورد — فقط برای دادهٔ حرارت */
+  --slip       : #EFE9DC;  /* دوغابِ سفید — متنِ اصلی */
+  --gel        : #A86B4E;  /* گلِ خامِ نپخته — فقط حالت‌های «قبل» */
+
+  --ink-soft   : #A9C4C4;
+  --hairline   : rgba(239,233,220,.14);
+
+  --display : "Sakkal Majalla", "Traditional Arabic", "Urdu Typesetting", serif;
+  --body    : "Segoe UI", "B Yekan", Tahoma, sans-serif;
+  --data    : "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --gut  : clamp(1.25rem, 4vw, 3rem);
+  --rail : min(1180px, 100% - (var(--gut) * 2));
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--glaze-deep);
+  color:var(--slip);
+  font-family:var(--body);
+  font-size:clamp(1rem,.94rem + .3vw,1.125rem);
+  line-height:1.75;
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; }
+
+:focus-visible{
+  outline:2px solid var(--firuze);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.rail{ width:var(--rail); margin-inline:auto; }
+
+/* ── ریزعنوان‌ها: برچسبِ داده، نه تزئین ───────────────────── */
+.eyebrow{
+  font-family:var(--data);
+  font-size:.68rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--firuze);
+  margin:0 0 1.1rem;
+  display:flex; align-items:center; gap:.7rem;
+}
+.eyebrow::after{
+  content:""; flex:1; height:1px;
+  background:linear-gradient(to left,var(--hairline),transparent);
+}
+
+h1,h2,h3{ font-family:var(--display); font-weight:400; margin:0; line-height:1.15; }
+
+/* ══ ۱. سربرگ ═══════════════════════════════════════════════ */
+.masthead{
+  position:relative; z-index:5;
+  padding-block:1.5rem;
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:1.5rem; flex-wrap:wrap;
+}
+.wordmark{
+  font-family:var(--display);
+  font-size:1.5rem; letter-spacing:.01em;
+}
+.wordmark span{ color:var(--firuze); }
+.masthead nav{ display:flex; gap:1.6rem; font-size:.9rem; }
+.masthead nav a{
+  text-decoration:none; color:var(--ink-soft);
+  padding-bottom:.2rem;
+  border-bottom:1px solid transparent;
+  transition:color .25s, border-color .25s;
+}
+.masthead nav a:hover{ color:var(--slip); border-bottom-color:var(--firuze); }
+
+/* ══ ۲. قهرمان: چرخ، از بالا ════════════════════════════════
+   امضای صفحه. حلقه‌ها لرزان و خارج از مرکز شروع می‌کنند و
+   موقعِ بارگذاری «مرکز» می‌شوند — همان اولین درسِ سفالگری.  */
+.hero{
+  position:relative;
+  min-height:min(88vh,760px);
+  display:grid; place-items:center;
+  padding-block:clamp(2rem,7vh,5rem) clamp(4rem,10vh,7rem);
+}
+.wheel-stage{
+  position:absolute; inset:0;
+  display:grid; place-items:center;
+  pointer-events:none;
+}
+.wheel{
+  width:min(118vw,880px); height:auto;
+  opacity:.92;
+  animation:center-the-clay 2600ms cubic-bezier(.16,.8,.3,1) both;
+}
+.wheel .spin{
+  transform-origin:300px 300px;
+  animation:throw 52s linear infinite;
+}
+@keyframes center-the-clay{
+   0%  { transform:translate(34px,-20px) scale(.94); opacity:0; }
+  22%  { opacity:.92; }
+  38%  { transform:translate(-15px,9px)  scale(1.01); }
+  60%  { transform:translate(7px,-4px)   scale(.998); }
+  80%  { transform:translate(-2px,1px)   scale(1); }
+ 100%  { transform:translate(0,0)        scale(1); }
+}
+@keyframes throw{ to{ transform:rotate(-360deg); } }
+
+.hero-copy{
+  position:relative; z-index:2;
+  text-align:center;
+  width:min(46ch,100%);
+}
+.hero-copy h1{
+  font-size:clamp(2.6rem,1.4rem + 5.4vw,5.6rem);
+  letter-spacing:-.015em;
+  text-shadow:0 2px 40px var(--soot), 0 1px 3px var(--soot);
+}
+.hero-copy h1 em{
+  font-style:normal;
+  color:var(--firuze);
+  position:relative;
+}
+.hero-lede{
+  margin:1.4rem auto 2.2rem;
+  max-width:34ch;
+  color:var(--ink-soft);
+  font-size:1.02rem;
+  text-shadow:0 1px 14px var(--soot);
+}
+
+.cta-row{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; }
+.btn{
+  font-family:inherit; font-size:.95rem; cursor:pointer;
+  padding:.82rem 1.7rem;
+  border-radius:100px;
+  border:1px solid var(--firuze);
+  text-decoration:none;
+  display:inline-block;
+  transition:background-color .25s, color .25s, transform .25s;
+}
+.btn-solid{ background:var(--firuze); color:var(--soot); font-weight:600; }
+.btn-solid:hover{ background:#5FD6CA; transform:translateY(-2px); }
+.btn-ghost{ background:transparent; color:var(--firuze); }
+.btn-ghost:hover{ background:rgba(71,195,183,.12); transform:translateY(-2px); }
+
+/* ══ ۳. مسیر گل ══════════════════════════════════════════════
+   این بخش *واقعاً* یک توالی است: برگشت‌ناپذیر و ترتیب‌دار.
+   پس شماره‌گذاری اینجا اطلاعات حمل می‌کند، نه تزئین.        */
+.journey{ padding-block:clamp(4rem,9vw,7.5rem); }
+.journey-head{ max-width:52ch; margin-bottom:clamp(2.5rem,5vw,4rem); }
+.journey-head h2{ font-size:clamp(1.9rem,1.2rem + 2.4vw,3rem); }
+.journey-head p{ color:var(--ink-soft); margin:.9rem 0 0; }
+
+.stages{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:0;
+  border-top:1px solid var(--hairline);
+}
+.stage{
+  padding:1.6rem 1.2rem 1.9rem;
+  border-bottom:1px solid var(--hairline);
+  border-left:1px solid var(--hairline);
+  position:relative;
+}
+.stage:last-child{ border-left:none; }
+.stage-n{
+  font-family:var(--data);
+  font-size:.7rem; letter-spacing:.1em;
+  color:var(--firuze); opacity:.75;
+}
+.stage h3{
+  font-size:1.32rem;
+  margin:.55rem 0 .5rem;
+}
+.stage p{
+  margin:0; font-size:.86rem; line-height:1.65;
+  color:var(--ink-soft);
+}
+/* نوارِ حرارت: دادهٔ ابزارِ کوره، با ارقامِ لاتینِ مونواسپیس —
+   عمداً متفاوت از ارقامِ فارسیِ قیمت‌ها که برای آدم‌هاست.   */
+.stage-data{
+  font-family:var(--data);
+  font-size:.72rem;
+  margin-top:1rem;
+  padding-top:.6rem;
+  border-top:1px dashed rgba(76,125,224,.3);
+  color:var(--lajvard);
+  letter-spacing:.02em;
+}
+.stage.raw .stage-n,
+.stage.raw h3{ color:var(--gel); }
+.stage.raw .stage-data{ color:var(--gel); border-top-color:rgba(168,107,78,.35); }
+
+/* ══ ۴. دوره‌ها ═════════════════════════════════════════════ */
+.courses{
+  padding-block:clamp(4rem,9vw,7.5rem);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--glaze-mid) 0%, transparent 62%),
+    var(--glaze-deep);
+}
+.courses-head{ margin-bottom:clamp(2.2rem,4vw,3.4rem); }
+.courses-head h2{ font-size:clamp(1.9rem,1.2rem + 2.4vw,3rem); }
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+  gap:1.1rem;
+}
+.course{
+  background:rgba(5,25,28,.42);
+  border:1px solid var(--hairline);
+  border-radius:3px;
+  padding:2rem 1.7rem 1.7rem;
+  display:flex; flex-direction:column;
+  transition:border-color .3s, background-color .3s;
+}
+.course:hover{ border-color:rgba(71,195,183,.45); background:rgba(5,25,28,.62); }
+.course h3{ font-size:1.75rem; margin-bottom:.35rem; }
+.course-meta{
+  font-family:var(--data); font-size:.7rem;
+  letter-spacing:.13em; color:var(--firuze);
+  margin-bottom:1.1rem;
+}
+.course > p{ margin:0 0 1.4rem; color:var(--ink-soft); font-size:.92rem; }
+.course ul{
+  list-style:none; margin:0 0 1.8rem; padding:0;
+  font-size:.88rem; color:var(--ink-soft);
+}
+.course li{ padding-right:1.1rem; position:relative; margin-bottom:.45rem; }
+.course li::before{
+  content:""; position:absolute; right:0; top:.62em;
+  width:5px; height:5px; border-radius:50%;
+  border:1px solid var(--firuze);
+}
+.course-foot{ margin-top:auto; }
+.price{
+  font-size:1.45rem; font-family:var(--display);
+  display:block; margin-bottom:1rem;
+}
+.price small{ font-size:.78rem; font-family:var(--body); color:var(--ink-soft); }
+
+/* ══ ۵. ثبت‌نام ═════════════════════════════════════════════ */
+.enroll{ padding-block:clamp(4rem,9vw,7.5rem); }
+.enroll-wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(2.5rem,6vw,5rem);
+  align-items:start;
+}
+.enroll-aside h2{ font-size:clamp(1.9rem,1.2rem + 2.4vw,3rem); margin-bottom:1rem; }
+.enroll-aside p{ color:var(--ink-soft); margin:0 0 1.6rem; max-width:38ch; }
+.where{ font-size:.9rem; line-height:2; color:var(--ink-soft); }
+.where b{ color:var(--slip); font-weight:600; }
+
+.field{ margin-bottom:1.15rem; }
+.field label{
+  display:block; font-size:.8rem; letter-spacing:.04em;
+  margin-bottom:.4rem; color:var(--ink-soft);
+}
+.field input,.field select,.field textarea{
+  width:100%; font-family:inherit; font-size:.95rem;
+  color:var(--slip);
+  background:rgba(5,25,28,.5);
+  border:1px solid var(--hairline);
+  border-radius:3px;
+  padding:.72rem .85rem;
+  transition:border-color .25s, background-color .25s;
+}
+.field textarea{ min-height:98px; resize:vertical; }
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--firuze); background:rgba(5,25,28,.75);
+}
+.field select option{ background:var(--glaze-deep); color:var(--slip); }
+.enroll form .btn-solid{ border-radius:3px; width:100%; text-align:center; }
+.form-note{
+  font-size:.78rem; color:var(--ink-soft);
+  margin:.85rem 0 0; text-align:center;
+}
+.form-note[data-sent]{ color:var(--firuze); }
+
+/* ══ ۶. پابرگ ═══════════════════════════════════════════════ */
+.foot{
+  border-top:1px solid var(--hairline);
+  padding-block:2.4rem 3rem;
+  display:flex; justify-content:space-between; gap:1.5rem;
+  flex-wrap:wrap; align-items:center;
+  font-size:.85rem; color:var(--ink-soft);
+}
+.foot-links{ display:flex; gap:1.4rem; }
+.foot a{ text-decoration:none; }
+.foot a:hover{ color:var(--firuze); }
+
+/* ══ واکنش‌گرا ═════════════════════════════════════════════ */
+@media (max-width:760px){
+  .masthead nav{ gap:1.1rem; font-size:.82rem; }
+  .enroll-wrap{ grid-template-columns:1fr; }
+  .stage{ border-left:none; }
+  .wheel{ opacity:.55; }
+}
+
+/* ══ کاهش حرکت ═════════════════════════════════════════════ */
+@media (prefers-reduced-motion:reduce){
+  .wheel{ animation:none; }
+  .wheel .spin{ animation:none; }
+  *{ transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <header class="masthead">
+    <div class="wordmark">کارگاه سفال <span>لاجورد</span></div>
+    <nav>
+      <a href="#journey">مسیر گل</a>
+      <a href="#courses">دوره‌ها</a>
+      <a href="#enroll">ثبت‌نام</a>
+    </nav>
+  </header>
+</div>
+
+<!-- ══ قهرمان ══ -->
+<section class="hero">
+  <div class="wheel-stage" aria-hidden="true">
+    <svg class="wheel" viewBox="0 0 600 600" fill="none">
+      <defs>
+        <radialGradient id="pool" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#47C3B7" stop-opacity=".20"/>
+          <stop offset="55%"  stop-color="#10545A" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#05191C" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="300" cy="300" r="292" fill="url(#pool)"/>
+      <g class="spin" stroke="#47C3B7" fill="none">
+        <!-- رَدِ انگشت روی گل: حلقه‌های چرخ‌کاری -->
+        <circle cx="300" cy="300" r="292" stroke-opacity=".26" stroke-width="1"/>
+        <circle cx="300" cy="300" r="272" stroke-opacity=".13" stroke-width="1"/>
+        <circle cx="300" cy="300" r="243" stroke-opacity=".30" stroke-width="1.5"/>
+        <circle cx="300" cy="300" r="228" stroke-opacity=".10" stroke-width="1"/>
+        <circle cx="300" cy="300" r="199" stroke-opacity=".22" stroke-width="1"/>
+        <circle cx="300" cy="300" r="176" stroke-opacity=".34" stroke-width="2"/>
+        <circle cx="300" cy="300" r="151" stroke-opacity=".12" stroke-width="1"/>
+        <circle cx="300" cy="300" r="128" stroke="#4C7DE0" stroke-opacity=".34" stroke-width="1"/>
+        <circle cx="300" cy="300" r="104" stroke-opacity=".26" stroke-width="1.5"/>
+        <circle cx="300" cy="300" r="79"  stroke-opacity=".14" stroke-width="1"/>
+        <circle cx="300" cy="300" r="55"  stroke-opacity=".40" stroke-width="1"/>
+        <circle cx="300" cy="300" r="31"  stroke-opacity=".22" stroke-width="1"/>
+        <!-- چهار پرهٔ صفحهٔ چرخ -->
+        <path d="M300 8 v54 M300 538 v54 M8 300 h54 M538 300 h54" stroke-opacity=".3"/>
+        <!-- نقطهٔ مرکز -->
+        <circle cx="300" cy="300" r="3.5" fill="#47C3B7" stroke="none" fill-opacity=".9"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-copy">
+    <h1>اول باید گل را <em>مرکز</em> کنی</h1>
+    <p class="hero-lede">
+      تا وقتی توده روی صفحه نلرزد، هیچ شکلی بالا نمی‌آید.
+      همین یک مهارت، دو جلسهٔ اول هر دوره است.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-solid" href="#courses">دوره‌ها را ببین</a>
+      <a class="btn btn-ghost" href="#journey">مسیر گل تا لعاب</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ مسیر گل ══ -->
+<section class="journey rail" id="journey">
+  <div class="journey-head">
+    <p class="eyebrow">GEL → LO'AB</p>
+    <h2>گل شش بار عوض می‌شود و فقط یک‌بار برمی‌گردد</h2>
+    <p>
+      تا پیش از پختِ بیسکویت می‌توانی گل را دوباره خیس کنی و از نو شروع کنی.
+      بعد از آن، دیگر برگشتی نیست. ترتیب این شش حالت را در جلسهٔ اول یاد می‌گیری،
+      چون هر کاری زمانِ خودش را دارد.
+    </p>
+  </div>
+
+  <ol class="stages">
+    <li class="stage raw">
+      <div class="stage-n">۰۱</div>
+      <h3>گل خام</h3>
+      <p>خاکِ ورز داده‌شده. نرم و پر آب. حباب‌ها را با ورز دادن بیرون می‌کنی، وگرنه در کوره می‌ترکد.</p>
+      <div class="stage-data">H₂O ≈ 22٪ · قابل بازیافت</div>
+    </li>
+    <li class="stage raw">
+      <div class="stage-n">۰۲</div>
+      <h3>روی چرخ</h3>
+      <p>مرکز کردن، سوراخ کردن، بالا کشیدن دیواره. اینجاست که فرم به دنیا می‌آید.</p>
+      <div class="stage-data">۹۰–۱۴۰ RPM · قابل بازیافت</div>
+    </li>
+    <li class="stage raw">
+      <div class="stage-n">۰۳</div>
+      <h3>چرم‌سان</h3>
+      <p>سفت شده ولی هنوز سرد و نمناک. تنها پنجرهٔ زمانی برای تراش کف و چسباندن دسته.</p>
+      <div class="stage-data">H₂O ≈ 8٪ · قابل بازیافت</div>
+    </li>
+    <li class="stage raw">
+      <div class="stage-n">۰۴</div>
+      <h3>خشکِ استخوانی</h3>
+      <p>شکننده‌ترین حالتِ عمرِ کار. آب آزادش رفته و به دستِ سبک نیاز دارد.</p>
+      <div class="stage-data">H₂O ≈ 0٪ · آخرین فرصتِ بازیافت</div>
+    </li>
+    <li class="stage">
+      <div class="stage-n">۰۵</div>
+      <h3>پختِ بیسکویت</h3>
+      <p>هجده ساعت در کوره. خاک به سرامیک تبدیل می‌شود و دیگر در آب حل نمی‌شود.</p>
+      <div class="stage-data">980°C · ~18h · بازگشت‌ناپذیر</div>
+    </li>
+    <li class="stage">
+      <div class="stage-n">۰۶</div>
+      <h3>لعاب و پختِ دوم</h3>
+      <p>فیروزه و لاجورد را خام می‌بینی؛ رنگِ واقعی‌شان فقط بعد از کوره معلوم می‌شود.</p>
+      <div class="stage-data">1040°C · انقباض کل ≈ 12٪</div>
+    </li>
+  </ol>
+</section>
+
+<!-- ══ دوره‌ها ══ -->
+<section class="courses" id="courses">
+  <div class="rail">
+    <div class="courses-head">
+      <p class="eyebrow">DOWREH-HA · 1404</p>
+      <h2>سه راه برای شروع</h2>
+    </div>
+
+    <div class="course-grid">
+      <article class="course">
+        <h3>یک بعدازظهر روی چرخ</h3>
+        <div class="course-meta">۱ جلسه · ۴ ساعت</div>
+        <p>برای وقتی که هنوز نمی‌دانی این کار را دوست داری یا نه.</p>
+        <ul>
+          <li>مرکز کردن و ساختِ دو کاسهٔ ساده</li>
+          <li>یکی از دو کار را لعاب می‌دهیم و می‌پزیم</li>
+          <li>تحویل سه هفته بعد، یا با پست</li>
+        </ul>
+        <div class="course-foot">
+          <span class="price">۶۵۰٬۰۰۰ <small>تومان</small></span>
+          <a class="btn btn-ghost" href="#enroll">این را انتخاب کن</a>
+        </div>
+      </article>
+
+      <article class="course">
+        <h3>دورهٔ مقدماتی</h3>
+        <div class="course-meta">۸ جلسه · ۲۴ ساعت</div>
+        <p>از ورز دادنِ گل تا بیرون آوردنِ کارِ لعاب‌خورده از کوره.</p>
+        <ul>
+          <li>هر شش حالتِ گل، از خام تا پختِ دوم</li>
+          <li>چرخ، دست‌سازی و تراشِ کف</li>
+          <li>۱۰ کیلو گل و هر دو پخت، حساب‌شده در شهریه</li>
+          <li>حداکثر ۶ نفر پای شش چرخ</li>
+        </ul>
+        <div class="course-foot">
+          <span class="price">۲٬۵۰۰٬۰۰۰ <small>تومان</small></span>
+          <a class="btn btn-solid" href="#enroll">این را انتخاب کن</a>
+        </div>
+      </article>
+
+      <article class="course">
+        <h3>چرخِ پیشرفته و لعاب</h3>
+        <div class="course-meta">۱۲ جلسه · ۳۶ ساعت · نیاز به دورهٔ مقدماتی</div>
+        <p>فرم‌های بلند، دهانهٔ باز، و ساختنِ لعابِ خودت از پایه.</p>
+        <ul>
+          <li>ظرف‌های بالای ۳۰ سانت و سرپوش‌دار</li>
+          <li>ترکیبِ لعابِ فیروزه‌ای و لاجوردی</li>
+          <li>چیدنِ کوره و خواندنِ منحنیِ پخت</li>
+          <li>کلیدِ کارگاه برای تمرینِ آزاد، آخر هفته‌ها</li>
+        </ul>
+        <div class="course-foot">
+          <span class="price">۳٬۸۰۰٬۰۰۰ <small>تومان</small></span>
+          <a class="btn btn-ghost" href="#enroll">این را انتخاب کن</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ثبت‌نام ══ -->
+<section class="enroll rail" id="enroll">
+  <div class="enroll-wrap">
+    <div class="enroll-aside">
+      <p class="eyebrow">SABT-E NAM</p>
+      <h2>جا را نگه دار</h2>
+      <p>
+        دوره‌ها شش‌نفره‌اند و معمولاً دو هفته قبل پر می‌شوند.
+        فرم را بفرست؛ همان روز زنگ می‌زنیم و تاریخِ شروع را می‌گوییم.
+      </p>
+      <div class="where">
+        <b>کارگاه:</b> تهران، خیابان کارگر شمالی، کوچهٔ آذر، پلاک ۱۴<br>
+        <b>تلفن:</b> ۰۲۱-۶۶۴۸۹۰۱۲<br>
+        <b>ساعت کار:</b> شنبه تا چهارشنبه، ۱۰ تا ۲۰
+      </div>
+    </div>
+
+    <form id="enroll-form" novalidate>
+      <div class="field">
+        <label for="f-name">نام و نام خانوادگی</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-phone">شمارهٔ موبایل</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="f-course">کدام دوره</label>
+        <select id="f-course" name="course">
+          <option>یک بعدازظهر روی چرخ</option>
+          <option selected>دورهٔ مقدماتی</option>
+          <option>چرخِ پیشرفته و لعاب</option>
+          <option>هنوز مطمئن نیستم</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-note">چیزی هست که باید بدانیم؟</label>
+        <textarea id="f-note" name="note" placeholder="مثلاً: چپ‌دستم، یا فقط پنجشنبه‌ها وقت دارم."></textarea>
+      </div>
+      <button class="btn btn-solid" type="submit">درخواست ثبت‌نام را بفرست</button>
+      <p class="form-note" id="form-note">شماره‌ات فقط برای همین تماس استفاده می‌شود.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot rail">
+  <div>کارگاه سفال لاجورد — از ۱۳۹۰</div>
+  <div class="foot-links">
+    <a href="#">اینستاگرام</a>
+    <a href="#">تلگرام</a>
+    <a href="#journey">مسیر گل</a>
+  </div>
+</footer>
+
+<script>
+// فعلِ دکمه در پیامِ تأیید هم همان فعل می‌ماند: «فرستادن».
+document.getElementById('enroll-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var note = document.getElementById('form-note');
+  var name = document.getElementById('f-name');
+  var phone = document.getElementById('f-phone');
+
+  if (!name.value.trim() || !phone.value.trim()) {
+    note.textContent = 'نام و شمارهٔ موبایل لازم است تا بتوانیم زنگ بزنیم.';
+    note.removeAttribute('data-sent');
+    (name.value.trim() ? phone : name).focus();
+    return;
+  }
+  note.textContent = 'درخواست ثبت‌نام فرستاده شد. امروز زنگ می‌زنیم.';
+  note.setAttribute('data-sent', '');
+  this.reset();
+});
+</script>
+
+</body>
+</html>
